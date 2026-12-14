@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>सब्जी होम डिलीवरी</title>
+<style>
+body{font-family:Arial;background:#f1f8e9;margin:0;padding:15px;color:#222}
+h2{color:#237a36;text-align:center}
+.box{background:white;padding:15px;margin:12px 0;border-radius:12px}
+input,button{padding:12px;margin:5px 0;width:100%;box-sizing:border-box;border-radius:7px;border:1px solid #aaa}
+button{background:#25833b;color:white;border:0;font-weight:bold}
+.item{padding:10px;border-bottom:1px solid #ddd}
+</style>
+</head>
+<body>
+<h2>🥬 सब्जी होम डिलीवरी</h2>
+<div class="box">
+<h3>नया ऑर्डर</h3>
+<input id="name" placeholder="ग्राहक का नाम">
+<input id="phone" placeholder="मोबाइल नंबर">
+<input id="item" placeholder="सब्जी का नाम">
+<input id="qty" type="number" placeholder="मात्रा (किलो)">
+<input id="price" type="number" placeholder="भाव रुपये प्रति किलो">
+<button onclick="addOrder()">ऑर्डर जोड़ें</button>
+</div>
+<div class="box">
+<h3>ऑर्डर की सूची</h3>
+<div id="orders"></div>
+</div>
+<script>
+let orders=JSON.parse(localStorage.getItem("sabjiOrders")||"[]");
+function show(){
+document.getElementById("orders").innerHTML=orders.map((o,i)=>`<div class="item"><b>${o.name}</b> - ${o.phone}<br>${o.item} ${o.qty} किलो × ₹${o.price} = ₹${o.total}<br><button onclick="del(${i})">हटाएँ</button></div>`).join("");
+}
+function addOrder(){
+let name=document.getElementById("name").value.trim();
+let phone=document.getElementById("phone").value.trim();
+let item=document.getElementById("item").value.trim();
+let qty=Number(document.getElementById("qty").value);
+let price=Number(document.getElementById("price").value);
+if(!name||!item||qty<=0||price<=0){alert("सभी जरूरी जानकारी सही भरें");return;}
+orders.push({name,phone,item,qty,price,total:qty*price});
+localStorage.setItem("sabjiOrders",JSON.stringify(orders));
+["name","phone","item","qty","price"].forEach(id=>document.getElementById(id).value="");
+show();
+}
+function del(i){if(confirm("ऑर्डर हटाएँ?")){orders.splice(i,1);localStorage.setItem("sabjiOrders",JSON.stringify(orders));show();}}
+show();
+</script>
+</body>
+</html>
