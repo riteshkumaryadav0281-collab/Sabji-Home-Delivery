@@ -14,6 +14,6 @@ public class MainActivity extends Activity {
         s.setJavaScriptEnabled(true);
         s.setDomStorageEnabled(true);
         setContentView(web);
-        web.loadUrl("https://riteshkumaryadav0281-collab.github.io/Sabji-Home-Delivery/");
+        web.loadUrl("https://raw.githubusercontent.com/riteshkumaryadav0281-collab/Sabji-Home-Delivery/main/index.html");
     }
 }
